@@ -1,2 +1,13 @@
 data/*
 *DS_Store
+__pycache__/
+*.py[cod]
+
+# Notebooks are local-only by design (see notebooks/README.md).
+# Ignore the directory's contents (downloaded .ipynb files) but keep the docs.
+notebooks/*
+!notebooks/README.md
+!notebooks/DOWNLOAD_CHECKLIST.md
+!notebooks/VALIDATION.md
+!notebooks/tools/
+!notebooks/tools/*.py
