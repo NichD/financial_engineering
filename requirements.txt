@@ -1,6 +1,7 @@
 # Financial Engineering course — repository scripts and notebooks
 # Tested dependency resolution on macOS / Python 3.14.9.
 # Notebook execution itself was not run; pins reflect the tested install.
+# pandas/yfinance track the recent-version sync from origin/master.
 
 # Data downloaders (get_data.py, append.py)
 yfinance==1.9.0

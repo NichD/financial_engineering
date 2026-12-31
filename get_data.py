@@ -52,7 +52,7 @@ if not os.path.exists('data'):
 
 for symbol in symbols:
   if not os.path.exists(f"data/{symbol}.csv"):
-    data = yf.download(symbol, start="2010-01-01", end="2018-12-31")
+    data = yf.download(symbol, start="2010-01-01", end="2025-12-31")
     if data.size > 0:
       data.to_csv(f"data/{symbol}.csv")
     else:
@@ -60,9 +60,12 @@ for symbol in symbols:
 
 
 for symbol in symbols:
-  s = open(f"data/{symbol}.csv").readlines()
-  if len(s) < 10:
-    os.system(f"rm data/{symbol}.csv")
+  try:
+    s = open(f"data/{symbol}.csv").readlines()
+    if len(s) < 10:
+      os.system(f"rm data/{symbol}.csv")
+  except FileNotFoundError as e:
+    print(f"Error processing {symbol}: {e}")
 
 
 
