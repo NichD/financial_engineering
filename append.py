@@ -14,6 +14,6 @@ for f in files:
   if full_df is None:
     full_df = df
   else:
-    full_df = full_df.append(df, ignore_index=True)
+    full_df = pd.concat([full_df, df], ignore_index=True)
 
 full_df.to_csv('sp500full.csv', index=False)
