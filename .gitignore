@@ -14,11 +14,11 @@ __pycache__/
 sp500full.csv
 sp500sub.csv
 
-# Notebooks are local-only by design (see notebooks/README.md).
-# Ignore the directory's contents (downloaded .ipynb files) but keep the docs.
-notebooks/*
-!notebooks/README.md
-!notebooks/DOWNLOAD_CHECKLIST.md
-!notebooks/VALIDATION.md
-!notebooks/tools/
-!notebooks/tools/*.py
+# # Notebooks are local-only by design (see notebooks/README.md).
+# # Ignore the directory's contents (downloaded .ipynb files) but keep the docs.
+# notebooks/*
+# !notebooks/README.md
+# !notebooks/DOWNLOAD_CHECKLIST.md
+# !notebooks/VALIDATION.md
+# !notebooks/tools/
+# !notebooks/tools/*.py
