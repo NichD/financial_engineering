@@ -1,5 +1,11 @@
 # Notebook reconstruction — independent validation (final run)
 
+> **Note (2027-01-01):** This report is a point-in-time record. Since it was
+> written the notebooks were committed to the repo, and the raw `.html`
+> archives moved to `notebooks/_html_nbs/NN-<section>/`. References below to
+> `.ipynb`/`.html` being ignored or untracked, and to html paths beside the
+> notebooks, describe the state at validation time.
+
 **Validator:** `verifier` profile, kanban task `t_d431a8c9` (independent of the producing worker `t_d358dfb0`).
 **Run:** 2026-12-31. Fresh validator `validate_final.py` (written and executed this run; does not import `notebooks/tools/reconstruct_ipynb.py` and does not trust `manifest.json`) parsed every saved `.html` page with an independent BeautifulSoup walk, validated every `.ipynb` with `nbformat.validate` (nbformat 5.11.1), stripped IPython-only syntax and ran `ast.parse` on every code cell, and checked git state directly.
 **Target:** `notebooks/` in `~/git/personal/financial_engineering`. All 46 `.ipynb`/`.html` files still carry mtime `2026-12-11 17:09` (unmodified since reconstruction; no notebook was edited by this run).

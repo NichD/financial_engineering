@@ -381,21 +381,17 @@ def main():
                               capture_output=True, text=True).stdout
 
     tracked = git("ls-files", "notebooks").splitlines()
-    bad = [p for p in tracked if p.endswith((".ipynb", ".html"))]
-    if bad:
-        fail(f"[7] tracked notebook artifacts: {bad[:5]}")
+    # This fork commits the notebooks and the _html_nbs/ archive on purpose.
     for need in ("notebooks/README.md", "notebooks/DOWNLOAD_CHECKLIST.md",
                  "notebooks/tools/reconstruct_ipynb.py"):
         if need not in tracked:
             fail(f"[7] required file not tracked: {need}")
-    status = [l for l in git("status", "--porcelain").splitlines()
-              if l.endswith((".ipynb", ".html"))]
-    if status:
-        fail(f"[7] notebook artifacts in working-tree status: {status[:5]}")
-    cached = [l for l in git("diff", "--cached", "--name-only").splitlines()
-              if l.endswith((".ipynb", ".html"))]
-    if cached:
-        fail(f"[7] notebook artifacts staged: {cached[:5]}")
+    for e in man["notebooks"]:
+        for k in ("ipynb_path", "html_path"):
+            if "notebooks/" + e[k] not in tracked:
+                fail(f"[7] notebook artifact not tracked: {e[k]}")
+        if not e["html_path"].startswith("_html_nbs/"):
+            fail(f"[7] html archive outside notebooks/_html_nbs/: {e['html_path']}")
 
     # ---- report ---------------------------------------------------
     print("\n%-64s %4s %4s %4s %4s %5s" %

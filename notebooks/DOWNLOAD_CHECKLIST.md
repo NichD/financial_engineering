@@ -10,8 +10,10 @@ Source URL:
 
 https://deeplearningcourses.com/notebooks/RUGTbcJhubRYEa0h14NeFQ
 
-Saved into this `notebooks/` directory. Do **not** commit the downloaded
-`.ipynb` files — they are local-only by design (see `README.md`).
+Saved into this `notebooks/` directory: `.ipynb` files under
+`notebooks/NN-<section>/` and the raw `.html` pages under
+`notebooks/_html_nbs/NN-<section>/`. Both are committed to this fork (see
+`README.md`).
 
 ## Per-section checklist
 
@@ -52,5 +54,5 @@ This reads `manifest.json`, verifies cell counts, preserves existing
 
 - The page requires an authenticated login; unauthenticated fetches
   redirect to `/signin` and are refused.
-- Do not commit downloaded notebooks to the fork.
+- Never commit the session cookie jar.
 - This fork may be stale relative to upstream; check for updates.

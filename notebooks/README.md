@@ -4,13 +4,28 @@ This directory holds the course's Jupyter notebooks for **Financial
 Engineering and Artificial Intelligence in Python** (Justin Schoen,
 Deep Learning AI).
 
+## Layout
+
+```
+notebooks/
+  NN-<section>/<lesson>.ipynb     reconstructed notebooks (nbformat 4.5)
+  _html_nbs/NN-<section>/<lesson>.html  raw saved lesson pages (archive / rebuild source)
+  manifest.json                   per-notebook counts, hashes and paths
+  tools/                          reconstruction + validation scripts
+```
+
+`NN` is the section's 1-based position on the course page
+(`01-financial-basics`, `02-time-series-analysis`, ...), so folders sort
+in course order.
+
 ## Where the notebooks live
 
-The notebooks are **not** on GitHub. By design, this repository contains
-only supplementary files (data downloaders, references, and these docs);
-the notebooks themselves are distributed through the course and must be
-downloaded by you. See the top-level
-(<../WHERE ARE THE NOTEBOOKS.txt>) for the course's own statement on this.
+The upstream course repository does **not** contain the notebooks (see
+the top-level <../WHERE ARE THE NOTEBOOKS.txt>). This fork, however,
+**does** commit the reconstructed `.ipynb` files and the raw `.html`
+pages, kept for posterity. They are not synced from upstream; they were
+reconstructed once from the course site and only change if you re-run
+the tools below.
 
 ## Source URL
 
@@ -36,7 +51,7 @@ refuses to write a notebook rather than scraping unauthenticated.
 
 `tools/reconstruct_ipynb.py` reconstructs a Jupyter `.ipynb` (nbformat
 4.5) from a rendered nbconvert HTML lesson page, and writes a faithful
-raw-HTML archive alongside it. The course site serves rendered HTML
+raw-HTML archive under `_html_nbs/NN-<section>/`. The course site serves rendered HTML
 (code cells as `div.jp-CodeCell` with `div.jp-CodeMirrorEditor` sources
 and `div.jp-OutputArea` outputs; markdown cells as
 `div.jp-RenderedMarkdown`), **not** a downloadable `.ipynb`, so this
@@ -49,6 +64,7 @@ python notebooks/tools/reconstruct_ipynb.py \
     --cookie-jar /path/to/dl_cookies.txt \
     --lesson-id FlcMC-pwgZAdnTPrMabfZw \
     --section "Financial Basics" \
+    --section-index 1 \
     --lesson "Understanding Financial Data" \
     --base-url https://deeplearningcourses.com/notebooks/RUGTbcJhubRYEa0h14NeFQ \
     --out-dir notebooks
@@ -87,14 +103,12 @@ cells are converted back to Markdown with the raw HTML preserved in
 The tool prints only progress and counts — **cookie values are never
 printed, logged, or written to any output file.**
 
-## Do not commit the notebooks
+## Tracked in git
 
-> **Do not commit downloaded notebooks to the fork; they are local-only by
-> design.**
->
-> Downloaded `.ipynb` files are ignored by `.gitignore`
-> (`notebooks/*` with the docs re-included). Keep them in your local
-> working copy only.
+The `.ipynb` files and the `_html_nbs/` archive are committed to this fork
+("added notebooks to repo for posterity"). `.gitignore` does not exclude
+them. The authenticated cookie jar used to fetch them is **never**
+committed; keep it outside the repo.
 
 ## Download checklist
 

@@ -32,8 +32,8 @@
       "markdown_cell_count": 1,
       "output_count": 29,
       "reconstruction_warnings": [],
-      "html_path": "financial-basics/understanding-financial-data.html",
-      "ipynb_path": "financial-basics/understanding-financial-data.ipynb"
+      "html_path": "_html_nbs/01-financial-basics/understanding-financial-data.html",
+      "ipynb_path": "01-financial-basics/understanding-financial-data.ipynb"
     },
     {
       "section": "Financial Basics",
@@ -47,8 +47,8 @@
       "markdown_cell_count": 0,
       "output_count": 8,
       "reconstruction_warnings": [],
-      "html_path": "financial-basics/adjusted-close.html",
-      "ipynb_path": "financial-basics/adjusted-close.ipynb"
+      "html_path": "_html_nbs/01-financial-basics/adjusted-close.html",
+      "ipynb_path": "01-financial-basics/adjusted-close.ipynb"
     },
     {
       "section": "Financial Basics",
@@ -62,8 +62,8 @@
       "markdown_cell_count": 10,
       "output_count": 65,
       "reconstruction_warnings": [],
-      "html_path": "financial-basics/financial-data-statistics.html",
-      "ipynb_path": "financial-basics/financial-data-statistics.ipynb"
+      "html_path": "_html_nbs/01-financial-basics/financial-data-statistics.html",
+      "ipynb_path": "01-financial-basics/financial-data-statistics.ipynb"
     },
     {
       "section": "Financial Basics",
@@ -77,8 +77,8 @@
       "markdown_cell_count": 0,
       "output_count": 14,
       "reconstruction_warnings": [],
-      "html_path": "financial-basics/alpha-and-beta.html",
-      "ipynb_path": "financial-basics/alpha-and-beta.ipynb"
+      "html_path": "_html_nbs/01-financial-basics/alpha-and-beta.html",
+      "ipynb_path": "01-financial-basics/alpha-and-beta.ipynb"
     },
     {
       "section": "Time Series Analysis",
@@ -92,8 +92,8 @@
       "markdown_cell_count": 0,
       "output_count": 14,
       "reconstruction_warnings": [],
-      "html_path": "time-series-analysis/sma.html",
-      "ipynb_path": "time-series-analysis/sma.ipynb"
+      "html_path": "_html_nbs/02-time-series-analysis/sma.html",
+      "ipynb_path": "02-time-series-analysis/sma.ipynb"
     },
     {
       "section": "Time Series Analysis",
@@ -107,8 +107,8 @@
       "markdown_cell_count": 0,
       "output_count": 32,
       "reconstruction_warnings": [],
-      "html_path": "time-series-analysis/ewma-and-holt-winters.html",
-      "ipynb_path": "time-series-analysis/ewma-and-holt-winters.ipynb"
+      "html_path": "_html_nbs/02-time-series-analysis/ewma-and-holt-winters.html",
+      "ipynb_path": "02-time-series-analysis/ewma-and-holt-winters.ipynb"
     },
     {
       "section": "Time Series Analysis",
@@ -122,8 +122,8 @@
       "markdown_cell_count": 0,
       "output_count": 23,
       "reconstruction_warnings": [],
-      "html_path": "time-series-analysis/arima.html",
-      "ipynb_path": "time-series-analysis/arima.ipynb"
+      "html_path": "_html_nbs/02-time-series-analysis/arima.html",
+      "ipynb_path": "02-time-series-analysis/arima.ipynb"
     },
     {
       "section": "Time Series Analysis",
@@ -137,8 +137,8 @@
       "markdown_cell_count": 0,
       "output_count": 24,
       "reconstruction_warnings": [],
-      "html_path": "time-series-analysis/stationarity.html",
-      "ipynb_path": "time-series-analysis/stationarity.ipynb"
+      "html_path": "_html_nbs/02-time-series-analysis/stationarity.html",
+      "ipynb_path": "02-time-series-analysis/stationarity.ipynb"
     },
     {
       "section": "Time Series Analysis",
@@ -152,8 +152,8 @@
       "markdown_cell_count": 0,
       "output_count": 20,
       "reconstruction_warnings": [],
-      "html_path": "time-series-analysis/pacf-and-acf.html",
-      "ipynb_path": "time-series-analysis/pacf-and-acf.ipynb"
+      "html_path": "_html_nbs/02-time-series-analysis/pacf-and-acf.html",
+      "ipynb_path": "02-time-series-analysis/pacf-and-acf.ipynb"
     },
     {
       "section": "Time Series Analysis",
@@ -167,8 +167,8 @@
       "markdown_cell_count": 0,
       "output_count": 21,
       "reconstruction_warnings": [],
-      "html_path": "time-series-analysis/arima-2.html",
-      "ipynb_path": "time-series-analysis/arima-2.ipynb"
+      "html_path": "_html_nbs/02-time-series-analysis/arima-2.html",
+      "ipynb_path": "02-time-series-analysis/arima-2.ipynb"
     },
     {
       "section": "Time Series Analysis",
@@ -182,8 +182,8 @@
       "markdown_cell_count": 0,
       "output_count": 104,
       "reconstruction_warnings": [],
-      "html_path": "time-series-analysis/arima-3.html",
-      "ipynb_path": "time-series-analysis/arima-3.ipynb"
+      "html_path": "_html_nbs/02-time-series-analysis/arima-3.html",
+      "ipynb_path": "02-time-series-analysis/arima-3.ipynb"
     },
     {
       "section": "Time Series Analysis",
@@ -197,8 +197,8 @@
       "markdown_cell_count": 0,
       "output_count": 11,
       "reconstruction_warnings": [],
-      "html_path": "time-series-analysis/acf-pacf-stock-returns.html",
-      "ipynb_path": "time-series-analysis/acf-pacf-stock-returns.ipynb"
+      "html_path": "_html_nbs/02-time-series-analysis/acf-pacf-stock-returns.html",
+      "ipynb_path": "02-time-series-analysis/acf-pacf-stock-returns.ipynb"
     },
     {
       "section": "Portfolio Optimization",
@@ -212,8 +212,8 @@
       "markdown_cell_count": 4,
       "output_count": 33,
       "reconstruction_warnings": [],
-      "html_path": "portfolio-optimization/2-stock-portfolio.html",
-      "ipynb_path": "portfolio-optimization/2-stock-portfolio.ipynb"
+      "html_path": "_html_nbs/03-portfolio-optimization/2-stock-portfolio.html",
+      "ipynb_path": "03-portfolio-optimization/2-stock-portfolio.ipynb"
     },
     {
       "section": "Portfolio Optimization",
@@ -227,8 +227,8 @@
       "markdown_cell_count": 4,
       "output_count": 4,
       "reconstruction_warnings": [],
-      "html_path": "portfolio-optimization/portfolio-optimization.html",
-      "ipynb_path": "portfolio-optimization/portfolio-optimization.ipynb"
+      "html_path": "_html_nbs/03-portfolio-optimization/portfolio-optimization.html",
+      "ipynb_path": "03-portfolio-optimization/portfolio-optimization.ipynb"
     },
     {
       "section": "Portfolio Optimization",
@@ -242,8 +242,8 @@
       "markdown_cell_count": 1,
       "output_count": 12,
       "reconstruction_warnings": [],
-      "html_path": "portfolio-optimization/portfolio-closed-form.html",
-      "ipynb_path": "portfolio-optimization/portfolio-closed-form.ipynb"
+      "html_path": "_html_nbs/03-portfolio-optimization/portfolio-closed-form.html",
+      "ipynb_path": "03-portfolio-optimization/portfolio-closed-form.ipynb"
     },
     {
       "section": "Algorithmic Trading",
@@ -257,8 +257,8 @@
       "markdown_cell_count": 1,
       "output_count": 19,
       "reconstruction_warnings": [],
-      "html_path": "algorithmic-trading/trend-following-strategy-sma.html",
-      "ipynb_path": "algorithmic-trading/trend-following-strategy-sma.ipynb"
+      "html_path": "_html_nbs/04-algorithmic-trading/trend-following-strategy-sma.html",
+      "ipynb_path": "04-algorithmic-trading/trend-following-strategy-sma.ipynb"
     },
     {
       "section": "Algorithmic Trading",
@@ -272,8 +272,8 @@
       "markdown_cell_count": 0,
       "output_count": 27,
       "reconstruction_warnings": [],
-      "html_path": "algorithmic-trading/regression-based-strategy-0-1.html",
-      "ipynb_path": "algorithmic-trading/regression-based-strategy-0-1.ipynb"
+      "html_path": "_html_nbs/04-algorithmic-trading/regression-based-strategy-0-1.html",
+      "ipynb_path": "04-algorithmic-trading/regression-based-strategy-0-1.ipynb"
     },
     {
       "section": "Reinforcement Learning",
@@ -287,8 +287,8 @@
       "markdown_cell_count": 0,
       "output_count": 3,
       "reconstruction_warnings": [],
-      "html_path": "reinforcement-learning/trend-following-revisited.html",
-      "ipynb_path": "reinforcement-learning/trend-following-revisited.ipynb"
+      "html_path": "_html_nbs/05-reinforcement-learning/trend-following-revisited.html",
+      "ipynb_path": "05-reinforcement-learning/trend-following-revisited.ipynb"
     },
     {
       "section": "Reinforcement Learning",
@@ -302,8 +302,8 @@
       "markdown_cell_count": 0,
       "output_count": 3,
       "reconstruction_warnings": [],
-      "html_path": "reinforcement-learning/q-learning-trader.html",
-      "ipynb_path": "reinforcement-learning/q-learning-trader.ipynb"
+      "html_path": "_html_nbs/05-reinforcement-learning/q-learning-trader.html",
+      "ipynb_path": "05-reinforcement-learning/q-learning-trader.ipynb"
     },
     {
       "section": "Statistical Factor Models",
@@ -317,8 +317,8 @@
       "markdown_cell_count": 0,
       "output_count": 17,
       "reconstruction_warnings": [],
-      "html_path": "statistical-factor-models/pca.html",
-      "ipynb_path": "statistical-factor-models/pca.ipynb"
+      "html_path": "_html_nbs/06-statistical-factor-models/pca.html",
+      "ipynb_path": "06-statistical-factor-models/pca.ipynb"
     },
     {
       "section": "Regime Detection and Sequence Modeling with Hidden Markov Models",
@@ -332,8 +332,8 @@
       "markdown_cell_count": 0,
       "output_count": 11,
       "reconstruction_warnings": [],
-      "html_path": "regime-detection-and-sequence-modeling-with-hidden-markov-models/hidden-markov-model.html",
-      "ipynb_path": "regime-detection-and-sequence-modeling-with-hidden-markov-models/hidden-markov-model.ipynb"
+      "html_path": "_html_nbs/07-regime-detection-and-sequence-modeling-with-hidden-markov-models/hidden-markov-model.html",
+      "ipynb_path": "07-regime-detection-and-sequence-modeling-with-hidden-markov-models/hidden-markov-model.ipynb"
     },
     {
       "section": "Recession Prediction",
@@ -347,8 +347,8 @@
       "markdown_cell_count": 2,
       "output_count": 9,
       "reconstruction_warnings": [],
-      "html_path": "recession-prediction/recession-prediction.html",
-      "ipynb_path": "recession-prediction/recession-prediction.ipynb"
+      "html_path": "_html_nbs/08-recession-prediction/recession-prediction.html",
+      "ipynb_path": "08-recession-prediction/recession-prediction.ipynb"
     },
     {
       "section": "Experiments",
@@ -362,8 +362,8 @@
       "markdown_cell_count": 0,
       "output_count": 32,
       "reconstruction_warnings": [],
-      "html_path": "experiments/ets-stocks-multiple-predictions.html",
-      "ipynb_path": "experiments/ets-stocks-multiple-predictions.ipynb"
+      "html_path": "_html_nbs/09-experiments/ets-stocks-multiple-predictions.html",
+      "ipynb_path": "09-experiments/ets-stocks-multiple-predictions.ipynb"
     }
   ],
   "note": "The task header states '25 lessons, 9 sections', but the source inventory (the live index page at base_url, and the task's own enumeration) contains exactly 23 lessons across 9 sections. All 23 were downloaded, reconstructed to nbformat 4.5, and validated (nbformat.validate, 0 failures). No 24th/25th lesson exists at the source; none were fabricated. 9 sections: Financial Basics (4), Time Series Analysis (8), Portfolio Optimization (3), Algorithmic Trading (2), Reinforcement Learning (2), Statistical Factor Models (1), Regime Detection and Sequence Modeling with Hidden Markov Models (1), Recession Prediction (1), Experiments (1)."

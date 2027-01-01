@@ -303,18 +303,22 @@ def build_notebook(html, section, lesson, source_url, warnings):
 
 
 def process_lesson(session, base_url, lesson_id, section, lesson,
-                   out_dir, manifest_entry_sink):
+                   out_dir, manifest_entry_sink, section_index=None):
     url = f"{base_url}/{lesson_id}"
     html, final, status = fetch(session, url)
     html_sha = hashlib.sha256(html.encode("utf-8")).hexdigest()
     html_bytes = len(html.encode("utf-8"))
 
     sec_slug = slugify(section)
+    if section_index is not None:       # order the section appears on the page
+        sec_slug = f"{section_index:02d}-{sec_slug}"
     les_slug = slugify(lesson)
     sec_dir = os.path.join(out_dir, sec_slug)
     os.makedirs(sec_dir, exist_ok=True)
 
-    html_path = os.path.join(sec_dir, les_slug + ".html")
+    html_dir = os.path.join(out_dir, "_html_nbs", sec_slug)
+    os.makedirs(html_dir, exist_ok=True)
+    html_path = os.path.join(html_dir, les_slug + ".html")
     with open(html_path, "w", encoding="utf-8") as f:
         f.write(html)
 
@@ -401,6 +405,9 @@ def main():
     ap.add_argument("--lesson-id")
     ap.add_argument("--section")
     ap.add_argument("--lesson")
+    ap.add_argument("--section-index", type=int,
+                    help="1-based position of --section on the course page; "
+                         "prefixes the folder name (e.g. 01-financial-basics)")
     ap.add_argument("--lessons", help="JSON file: list of {lesson_id,section,lesson}")
     ap.add_argument("--manifest-out", default=None,
                     help="write manifest.json to this path (with totals)")
@@ -421,13 +428,17 @@ def main():
     if args.lessons:
         with open(args.lessons) as f:
             lessons = json.load(f)
+        order = {}
+        for L in lessons:               # section order = first appearance
+            order.setdefault(L["section"], len(order) + 1)
         for i, L in enumerate(lessons, 1):
             print(f"[{i}/{len(lessons)}] {L['section']} / {L['lesson']} "
                   f"({L['lesson_id']})", file=sys.stderr)
             try:
                 e = process_lesson(session, args.base_url,
                                   L["lesson_id"], L["section"], L["lesson"],
-                                  args.out_dir, entries)
+                                  args.out_dir, entries,
+                                  section_index=order[L["section"]])
                 print(f"    OK  cells={e['cell_count']} "
                       f"(code={e['code_cell_count']}, md={e['markdown_cell_count']}, "
                       f"out={e['output_count']}) warnings={len(e['reconstruction_warnings'])}")
@@ -438,7 +449,8 @@ def main():
         if not (args.lesson_id and args.section and args.lesson):
             ap.error("provide --lessons JSON, or --lesson-id/--section/--lesson")
         process_lesson(session, args.base_url, args.lesson_id,
-                       args.section, args.lesson, args.out_dir, entries)
+                       args.section, args.lesson, args.out_dir, entries,
+                       section_index=args.section_index)
 
     if args.manifest_out:
         sections = sorted({e["section"] for e in entries})
