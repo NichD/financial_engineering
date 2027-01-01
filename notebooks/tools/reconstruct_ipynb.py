@@ -303,7 +303,8 @@ def build_notebook(html, section, lesson, source_url, warnings):
 
 
 def process_lesson(session, base_url, lesson_id, section, lesson,
-                   out_dir, manifest_entry_sink, section_index=None):
+                   out_dir, manifest_entry_sink, section_index=None,
+                   lesson_index=None):
     url = f"{base_url}/{lesson_id}"
     html, final, status = fetch(session, url)
     html_sha = hashlib.sha256(html.encode("utf-8")).hexdigest()
@@ -313,6 +314,8 @@ def process_lesson(session, base_url, lesson_id, section, lesson,
     if section_index is not None:       # order the section appears on the page
         sec_slug = f"{section_index:02d}-{sec_slug}"
     les_slug = slugify(lesson)
+    if lesson_index is not None:        # order within the section on the page
+        les_slug = f"{lesson_index:02d}-{les_slug}"
     sec_dir = os.path.join(out_dir, sec_slug)
     os.makedirs(sec_dir, exist_ok=True)
 
@@ -405,6 +408,9 @@ def main():
     ap.add_argument("--lesson-id")
     ap.add_argument("--section")
     ap.add_argument("--lesson")
+    ap.add_argument("--lesson-index", type=int,
+                    help="1-based position of --lesson within its section; "
+                         "prefixes the file name (e.g. 01-adjusted-close)")
     ap.add_argument("--section-index", type=int,
                     help="1-based position of --section on the course page; "
                          "prefixes the folder name (e.g. 01-financial-basics)")
@@ -429,6 +435,11 @@ def main():
         with open(args.lessons) as f:
             lessons = json.load(f)
         order = {}
+        lesson_pos = {}
+        per_section = {}
+        for L in lessons:               # lesson order within each section
+            per_section[L["section"]] = per_section.get(L["section"], 0) + 1
+            lesson_pos[L["lesson_id"]] = per_section[L["section"]]
         for L in lessons:               # section order = first appearance
             order.setdefault(L["section"], len(order) + 1)
         for i, L in enumerate(lessons, 1):
@@ -438,7 +449,8 @@ def main():
                 e = process_lesson(session, args.base_url,
                                   L["lesson_id"], L["section"], L["lesson"],
                                   args.out_dir, entries,
-                                  section_index=order[L["section"]])
+                                  section_index=order[L["section"]],
+                                  lesson_index=lesson_pos[L["lesson_id"]])
                 print(f"    OK  cells={e['cell_count']} "
                       f"(code={e['code_cell_count']}, md={e['markdown_cell_count']}, "
                       f"out={e['output_count']}) warnings={len(e['reconstruction_warnings'])}")
@@ -450,7 +462,8 @@ def main():
             ap.error("provide --lessons JSON, or --lesson-id/--section/--lesson")
         process_lesson(session, args.base_url, args.lesson_id,
                        args.section, args.lesson, args.out_dir, entries,
-                       section_index=args.section_index)
+                       section_index=args.section_index,
+                       lesson_index=args.lesson_index)
 
     if args.manifest_out:
         sections = sorted({e["section"] for e in entries})

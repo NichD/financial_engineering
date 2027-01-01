@@ -8,15 +8,16 @@ Deep Learning AI).
 
 ```
 notebooks/
-  NN-<section>/<lesson>.ipynb     reconstructed notebooks (nbformat 4.5)
-  _html_nbs/NN-<section>/<lesson>.html  raw saved lesson pages (archive / rebuild source)
+  NN-<section>/NN-<lesson>.ipynb  reconstructed notebooks (nbformat 4.5)
+  _html_nbs/NN-<section>/NN-<lesson>.html  raw saved lesson pages (archive / rebuild source)
   manifest.json                   per-notebook counts, hashes and paths
   tools/                          reconstruction + validation scripts
 ```
 
-`NN` is the section's 1-based position on the course page
-(`01-financial-basics`, `02-time-series-analysis`, ...), so folders sort
-in course order.
+`NN` is the 1-based position on the course page: sections are numbered
+across the course (`01-financial-basics`, `02-time-series-analysis`, ...)
+and lessons within their section (`01-sma.ipynb`, `02-ewma-and-holt-winters.ipynb`, ...),
+so everything sorts in lecture order.
 
 ## Where the notebooks live
 
@@ -65,6 +66,7 @@ python notebooks/tools/reconstruct_ipynb.py \
     --lesson-id FlcMC-pwgZAdnTPrMabfZw \
     --section "Financial Basics" \
     --section-index 1 \
+    --lesson-index 1 \
     --lesson "Understanding Financial Data" \
     --base-url https://deeplearningcourses.com/notebooks/RUGTbcJhubRYEa0h14NeFQ \
     --out-dir notebooks
