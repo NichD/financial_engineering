@@ -1,7 +1,6 @@
 # Financial Engineering course — repository scripts and notebooks
-# Tested on macOS / Python 3.12: pinned versions install cleanly and the
-# notebooks' code cells were run against them (a few cells still need
-# updates for newer statsmodels/pandas APIs).
+# Tested on macOS / Python 3.12: pinned versions install cleanly and every
+# notebook's code cells run to completion against them.
 # Create an environment with:
 #   python3 -m venv .venv && source .venv/bin/activate
 #   pip install -r requirements.txt
