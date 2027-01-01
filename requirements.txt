@@ -1,13 +1,19 @@
 # Financial Engineering course — repository scripts and notebooks
-# Tested dependency resolution on macOS / Python 3.14.9.
-# Notebook execution itself was not run; pins reflect the tested install.
+# Tested on macOS / Python 3.12: pinned versions install cleanly and the
+# notebooks' code cells were run against them (a few cells still need
+# updates for newer statsmodels/pandas APIs).
+# Create an environment with:
+#   python3 -m venv .venv && source .venv/bin/activate
+#   pip install -r requirements.txt
 # pandas/yfinance track the recent-version sync from origin/master.
 
 # Data downloaders (get_data.py, append.py)
 yfinance==1.9.0
 pandas==3.1.2
 
-# Notebook runtime (imports found across notebooks/*.ipynb)
+# Notebook runtime (imports found across notebooks/*.ipynb; statsmodels,
+# pmdarima and hmmlearn replace the old "!pip install" notebook cells)
+ipykernel
 numpy==2.6.0
 matplotlib==3.11.2
 scipy==1.18.1
